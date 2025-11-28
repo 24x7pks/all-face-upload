@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Detection</title>
+</head>
+<body>
+    <h2>Upload Image for Face Detection</h2>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    {% if output_image %}
+        <h3>Detected Faces (marked on image):</h3>
+        <img src="{{ output_image }}" width="400">
+    {% endif %}
+
+    {% if face_list %}
+        <h3>Extracted Faces:</h3>
+        {% for face in face_list %}
+            <img src="{{ face }}" width="150">
+        {% endfor %}
+    {% endif %}
+</body>
+</html>
